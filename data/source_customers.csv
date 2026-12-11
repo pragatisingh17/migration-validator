@@ -1,0 +1,16 @@
+customer_id,full_name,email,plan,region,account_status,source_system
+C-1001,Asha Rao,asha.rao@example.com,Premium,in,Active,billing-v1
+C-1002,Mei Chen,mei.chen@example.com,standard,SG,active,billing-v1
+C-1003,Luis Ortega,luis.ortega@example.com,basic,mx,inactive,billing-v1
+C-1004,Nora Ibrahim,nora.ibrahim@example.com,premium,AE,suspended,billing-v1
+C-1005,Jonah Blake,jonah.blake@example.com,Standard,us,active,billing-v1
+C-1006,Priya Nair,priya.nair@example.com,basic,IN,active,billing-v1
+C-1007,Elena Petrova,elena.petrova@example.com,premium,DE,active,billing-v1
+C-1008,Sam Okonkwo,sam.okonkwo@example.com,basic,NG,inactive,billing-v1
+C-1002,Mei Chen Duplicate,mei.chen.dup@example.com,standard,SG,active,billing-v1
+C-1009,,missing.name@example.com,basic,IN,active,billing-v1
+C-1010,No Email,,premium,US,active,billing-v1
+C-1011,Bad Plan,bad.plan@example.com,enterprise,US,active,billing-v1
+C-1012,Bad Status,bad.status@example.com,basic,US,deleted,billing-v1
+,Blank Id,blank.id@example.com,basic,US,active,billing-v1
+C-1013,Short Region,short.region@example.com,basic,USA,active,billing-v1

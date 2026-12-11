@@ -1,0 +1,108 @@
+{
+  "info": {
+    "name": "Migration Validator",
+    "description": "Personal practice collection for the migration API. Run the API with `uvicorn app.api:app --reload` first.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "baseUrl", "value": "http://127.0.0.1:8000"}
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('health is 200', function () { pm.response.to.have.status(200); });",
+              "const body = pm.response.json();",
+              "pm.test('status is ok', function () { pm.expect(body.status).to.eql('ok'); });",
+              "pm.test('customer count is numeric', function () { pm.expect(body.customers).to.be.a('number'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Migrate sample file",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"source\": \"data/source_customers.csv\",\n  \"database_url\": \"sqlite:///data/destination.db\",\n  \"reset\": true\n}"
+        },
+        "url": "{{baseUrl}}/migrate"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('migration is 200', function () { pm.response.to.have.status(200); });",
+              "const body = pm.response.json();",
+              "pm.test('sign-off passed', function () { pm.expect(body.sign_off).to.eql('PASS'); });",
+              "pm.test('eight records migrated', function () { pm.expect(body.successful).to.eql(8); });",
+              "pm.test('six records failed validation', function () { pm.expect(body.failed).to.eql(6); });",
+              "pm.test('one duplicate skipped', function () { pm.expect(body.skipped).to.eql(1); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Missing source file",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"source\": \"data/does-not-exist.csv\",\n  \"reset\": true\n}"
+        },
+        "url": "{{baseUrl}}/migrate"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('missing file is 404', function () { pm.response.to.have.status(404); });",
+              "pm.test('detail explains the miss', function () { pm.expect(pm.response.json().detail).to.eql('Source file not found'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Invalid reset type",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reset\": \"yes\"\n}"
+        },
+        "url": "{{baseUrl}}/migrate"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('bad field type is 422', function () { pm.response.to.have.status(422); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

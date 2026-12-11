@@ -1,0 +1,8 @@
+2026-12-11T16:58:39+00:00 sign_off=PASS success=8 failed=6 skipped=1 destination=8
+2026-12-11T16:58:39+00:00 SKIPPED line=10 id=C-1002 reasons=duplicate_customer_id
+2026-12-11T16:58:39+00:00 FAILED line=11 id=C-1009 reasons=missing_full_name
+2026-12-11T16:58:39+00:00 FAILED line=12 id=C-1010 reasons=missing_email
+2026-12-11T16:58:39+00:00 FAILED line=13 id=C-1011 reasons=invalid_plan
+2026-12-11T16:58:39+00:00 FAILED line=14 id=C-1012 reasons=invalid_account_status
+2026-12-11T16:58:39+00:00 FAILED line=15 id=(blank) reasons=missing_customer_id
+2026-12-11T16:58:39+00:00 FAILED line=16 id=C-1013 reasons=invalid_region

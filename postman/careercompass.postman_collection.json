@@ -1,0 +1,144 @@
+{
+  "info": {
+    "name": "CareerCompass API checks",
+    "description": "Practice collection for the CareerCompass FastAPI app. Start it from the CareerCompass repo before sending these requests. Assertions check status codes and response shape. This is personal practice, not production traffic.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "baseUrl", "value": "http://127.0.0.1:8000"}
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {"method": "GET", "url": "{{baseUrl}}/health"},
+      "event": [{
+        "listen": "test",
+        "script": {
+          "type": "text/javascript",
+          "exec": [
+            "pm.test('health is 200', function () { pm.response.to.have.status(200); });",
+            "pm.test('body reports ok', function () { pm.expect(pm.response.json().status).to.eql('ok'); });"
+          ]
+        }
+      }]
+    },
+    {
+      "name": "Search python",
+      "request": {"method": "GET", "url": "{{baseUrl}}/search?q=python&limit=5"},
+      "event": [{
+        "listen": "test",
+        "script": {
+          "type": "text/javascript",
+          "exec": [
+            "pm.test('search is 200', function () { pm.response.to.have.status(200); });",
+            "pm.test('body is a list', function () { pm.expect(pm.response.json()).to.be.an('array'); });"
+          ]
+        }
+      }]
+    },
+    {
+      "name": "Search missing query",
+      "request": {"method": "GET", "url": "{{baseUrl}}/search"},
+      "event": [{
+        "listen": "test",
+        "script": {
+          "type": "text/javascript",
+          "exec": [
+            "pm.test('missing q is 422', function () { pm.response.to.have.status(422); });"
+          ]
+        }
+      }]
+    },
+    {
+      "name": "Search limit too high",
+      "request": {"method": "GET", "url": "{{baseUrl}}/search?q=python&limit=500"},
+      "event": [{
+        "listen": "test",
+        "script": {
+          "type": "text/javascript",
+          "exec": [
+            "pm.test('limit above 50 is 422', function () { pm.response.to.have.status(422); });"
+          ]
+        }
+      }]
+    },
+    {
+      "name": "Unknown candidate",
+      "request": {"method": "GET", "url": "{{baseUrl}}/recommend?candidate_id=does-not-exist"},
+      "event": [{
+        "listen": "test",
+        "script": {
+          "type": "text/javascript",
+          "exec": [
+            "pm.test('unknown candidate is 404', function () { pm.response.to.have.status(404); });",
+            "pm.test('detail names the miss', function () { pm.expect(pm.response.json().detail).to.eql('Candidate not found'); });"
+          ]
+        }
+      }]
+    },
+    {
+      "name": "Recommend profile",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"skills\": [\"python\", \"postgresql\"],\n  \"target_position\": \"backend engineer\",\n  \"category\": \"INFORMATION-TECHNOLOGY\",\n  \"years_experience\": 3,\n  \"limit\": 5\n}"},
+        "url": "{{baseUrl}}/recommend"
+      },
+      "event": [{
+        "listen": "test",
+        "script": {
+          "type": "text/javascript",
+          "exec": [
+            "pm.test('profile recommend is 200', function () { pm.response.to.have.status(200); });",
+            "const rows = pm.response.json();",
+            "pm.test('each hit has a score', function () { rows.forEach(row => pm.expect(row).to.have.property('score')); });"
+          ]
+        }
+      }]
+    },
+    {
+      "name": "Recommend invalid years type",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"skills\": [\"python\"],\n  \"years_experience\": \"three\"\n}"},
+        "url": "{{baseUrl}}/recommend"
+      },
+      "event": [{
+        "listen": "test",
+        "script": {
+          "type": "text/javascript",
+          "exec": [
+            "pm.test('wrong years type is 422', function () { pm.response.to.have.status(422); });"
+          ]
+        }
+      }]
+    },
+    {
+      "name": "Unknown job similarity",
+      "request": {"method": "GET", "url": "{{baseUrl}}/similar?job_id=999999999"},
+      "event": [{
+        "listen": "test",
+        "script": {
+          "type": "text/javascript",
+          "exec": [
+            "pm.test('unknown job is 404', function () { pm.response.to.have.status(404); });"
+          ]
+        }
+      }]
+    },
+    {
+      "name": "Candidates missing query",
+      "request": {"method": "GET", "url": "{{baseUrl}}/candidates"},
+      "event": [{
+        "listen": "test",
+        "script": {
+          "type": "text/javascript",
+          "exec": [
+            "pm.test('missing q is 422', function () { pm.response.to.have.status(422); });"
+          ]
+        }
+      }]
+    }
+  ]
+}

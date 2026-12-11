@@ -1,0 +1,46 @@
+﻿newman
+
+Migration Validator
+
+→ Health
+  GET http://127.0.0.1:8000/health [200 OK, 154B, 100ms]
+  √  health is 200
+  √  status is ok
+  √  customer count is numeric
+
+→ Migrate sample file
+  POST http://127.0.0.1:8000/migrate [200 OK, 1.51kB, 56ms]
+  √  migration is 200
+  √  sign-off passed
+  √  eight records migrated
+  √  six records failed validation
+  √  one duplicate skipped
+
+→ Missing source file
+  POST http://127.0.0.1:8000/migrate [404 Not Found, 166B, 4ms]
+  √  missing file is 404
+  √  detail explains the miss
+
+→ Invalid reset type
+  POST http://127.0.0.1:8000/migrate [422 Unprocessable Content, 255B, 4ms]
+  √  bad field type is 422
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                 4 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                 4 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 0 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                11 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 516ms                                      │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 1.56kB (approx)                           │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 41ms [min: 4ms, max: 100ms, s.d.: 40ms] │
+└────────────────────────────────────────────────────────────────┘

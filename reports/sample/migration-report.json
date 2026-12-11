@@ -1,0 +1,124 @@
+{
+  "started_at": "2026-12-11T16:58:39+00:00",
+  "finished_at": "2026-12-11T16:58:39+00:00",
+  "source_path": "data\\source_customers.csv",
+  "destination": "sqlite:///data/destination.db",
+  "source_count": 15,
+  "successful": 8,
+  "failed": 6,
+  "skipped": 1,
+  "destination_count": 8,
+  "checks": {
+    "no_duplicate_ids": true,
+    "no_missing_required_fields": true,
+    "field_values_consistent": true,
+    "every_source_row_accounted": true
+  },
+  "sign_off": "PASS",
+  "outcomes": [
+    {
+      "line": 2,
+      "customer_id": "C-1001",
+      "status": "successful",
+      "reasons": []
+    },
+    {
+      "line": 3,
+      "customer_id": "C-1002",
+      "status": "successful",
+      "reasons": []
+    },
+    {
+      "line": 4,
+      "customer_id": "C-1003",
+      "status": "successful",
+      "reasons": []
+    },
+    {
+      "line": 5,
+      "customer_id": "C-1004",
+      "status": "successful",
+      "reasons": []
+    },
+    {
+      "line": 6,
+      "customer_id": "C-1005",
+      "status": "successful",
+      "reasons": []
+    },
+    {
+      "line": 7,
+      "customer_id": "C-1006",
+      "status": "successful",
+      "reasons": []
+    },
+    {
+      "line": 8,
+      "customer_id": "C-1007",
+      "status": "successful",
+      "reasons": []
+    },
+    {
+      "line": 9,
+      "customer_id": "C-1008",
+      "status": "successful",
+      "reasons": []
+    },
+    {
+      "line": 10,
+      "customer_id": "C-1002",
+      "status": "skipped",
+      "reasons": [
+        "duplicate_customer_id"
+      ]
+    },
+    {
+      "line": 11,
+      "customer_id": "C-1009",
+      "status": "failed",
+      "reasons": [
+        "missing_full_name"
+      ]
+    },
+    {
+      "line": 12,
+      "customer_id": "C-1010",
+      "status": "failed",
+      "reasons": [
+        "missing_email"
+      ]
+    },
+    {
+      "line": 13,
+      "customer_id": "C-1011",
+      "status": "failed",
+      "reasons": [
+        "invalid_plan"
+      ]
+    },
+    {
+      "line": 14,
+      "customer_id": "C-1012",
+      "status": "failed",
+      "reasons": [
+        "invalid_account_status"
+      ]
+    },
+    {
+      "line": 15,
+      "customer_id": "",
+      "status": "failed",
+      "reasons": [
+        "missing_customer_id"
+      ]
+    },
+    {
+      "line": 16,
+      "customer_id": "C-1013",
+      "status": "failed",
+      "reasons": [
+        "invalid_region"
+      ]
+    }
+  ]
+}

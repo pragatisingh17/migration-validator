@@ -1,0 +1,120 @@
+{
+  "started_at": "2026-12-11T18:11:24+00:00",
+  "finished_at": "2026-12-11T18:11:25+00:00",
+  "source_path": "data\\source_customers_fixed.csv",
+  "destination": "postgresql+psycopg://migration:migration@localhost:5433/customers",
+  "source_count": 14,
+  "successful": 6,
+  "failed": 0,
+  "skipped": 8,
+  "destination_count": 14,
+  "checks": {
+    "no_duplicate_ids": true,
+    "no_missing_required_fields": true,
+    "field_values_consistent": true,
+    "every_source_row_accounted": true
+  },
+  "sign_off": "PASS",
+  "outcomes": [
+    {
+      "line": 2,
+      "customer_id": "C-1001",
+      "status": "skipped",
+      "reasons": [
+        "duplicate_customer_id"
+      ]
+    },
+    {
+      "line": 3,
+      "customer_id": "C-1002",
+      "status": "skipped",
+      "reasons": [
+        "duplicate_customer_id"
+      ]
+    },
+    {
+      "line": 4,
+      "customer_id": "C-1003",
+      "status": "skipped",
+      "reasons": [
+        "duplicate_customer_id"
+      ]
+    },
+    {
+      "line": 5,
+      "customer_id": "C-1004",
+      "status": "skipped",
+      "reasons": [
+        "duplicate_customer_id"
+      ]
+    },
+    {
+      "line": 6,
+      "customer_id": "C-1005",
+      "status": "skipped",
+      "reasons": [
+        "duplicate_customer_id"
+      ]
+    },
+    {
+      "line": 7,
+      "customer_id": "C-1006",
+      "status": "skipped",
+      "reasons": [
+        "duplicate_customer_id"
+      ]
+    },
+    {
+      "line": 8,
+      "customer_id": "C-1007",
+      "status": "skipped",
+      "reasons": [
+        "duplicate_customer_id"
+      ]
+    },
+    {
+      "line": 9,
+      "customer_id": "C-1008",
+      "status": "skipped",
+      "reasons": [
+        "duplicate_customer_id"
+      ]
+    },
+    {
+      "line": 10,
+      "customer_id": "C-1009",
+      "status": "successful",
+      "reasons": []
+    },
+    {
+      "line": 11,
+      "customer_id": "C-1010",
+      "status": "successful",
+      "reasons": []
+    },
+    {
+      "line": 12,
+      "customer_id": "C-1011",
+      "status": "successful",
+      "reasons": []
+    },
+    {
+      "line": 13,
+      "customer_id": "C-1012",
+      "status": "successful",
+      "reasons": []
+    },
+    {
+      "line": 14,
+      "customer_id": "C-1014",
+      "status": "successful",
+      "reasons": []
+    },
+    {
+      "line": 15,
+      "customer_id": "C-1013",
+      "status": "successful",
+      "reasons": []
+    }
+  ]
+}

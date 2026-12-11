@@ -1,0 +1,18 @@
+﻿ customer_id |     full_name      |           email           |   plan   | region | account_status 
+-------------+--------------------+---------------------------+----------+--------+----------------
+ C-1001      | Asha Rao           | asha.rao@example.com      | premium  | IN     | active
+ C-1002      | Mei Chen           | mei.chen@example.com      | standard | SG     | active
+ C-1003      | Luis Ortega        | luis.ortega@example.com   | basic    | MX     | inactive
+ C-1004      | Nora Ibrahim       | nora.ibrahim@example.com  | premium  | AE     | suspended
+ C-1005      | Jonah Blake        | jonah.blake@example.com   | standard | US     | active
+ C-1006      | Priya Nair         | priya.nair@example.com    | basic    | IN     | active
+ C-1007      | Elena Petrova      | elena.petrova@example.com | premium  | DE     | active
+ C-1008      | Sam Okonkwo        | sam.okonkwo@example.com   | basic    | NG     | inactive
+ C-1009      | Missing Name Fixed | missing.name@example.com  | basic    | IN     | active
+ C-1010      | No Email Fixed     | no.email@example.com      | premium  | US     | active
+ C-1011      | Bad Plan Fixed     | bad.plan@example.com      | premium  | US     | active
+ C-1012      | Bad Status Fixed   | bad.status@example.com    | basic    | US     | inactive
+ C-1013      | Short Region Fixed | short.region@example.com  | basic    | US     | active
+ C-1014      | Blank Id Fixed     | blank.id@example.com      | basic    | US     | active
+(14 rows)
+
