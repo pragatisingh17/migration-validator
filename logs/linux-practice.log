@@ -1,0 +1,59 @@
+=== cd and ls ===
+/mnt/c/Users/PRAGATI SINGH/migration-validator
+README.md
+app
+data
+docker-compose.yml
+docs
+logs
+logs
+postman
+pytest.ini
+reports
+requirements.txt
+scripts
+tests
+/mnt/c/Users/PRAGATI SINGH/migration-validator/scripts
+check_service.sh
+linux_practice.sh
+record_service_log.sh
+=== grep ===
+=== find ===
+./scripts/check_service.sh
+./scripts/linux_practice.sh
+./scripts/record_service_log.sh
+=== chmod ===
+-rwxrwxrwx 1 pragatisingh pragatisingh 932 Dec 11 18:06 scripts/check_service.sh
+=== ps ===
+    PID TTY          TIME CMD
+      1 ?        00:00:03 systemd
+      2 ?        00:00:00 init-systemd(Ub
+      3 ?        00:00:00 init-watcher
+      7 ?        00:00:00 init
+     62 ?        00:00:00 systemd-journal
+     94 ?        00:00:00 systemd-resolve
+    103 ?        00:00:00 systemd-udevd
+    136 ?        00:00:00 chronyd-starter
+    138 ?        00:00:00 cron
+=== top ===
+top - 18:27:20 up 23 min,  1 user,  load average: 2.36, 0.69, 0.39
+Tasks:  30 total,   1 running,  29 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  2.2 us,  3.8 sy,  0.0 ni, 93.5 id,  0.0 wa,  0.0 hi,  0.4 si,  0.0 st 
+MiB Mem :   3752.8 total,   2069.7 free,    870.2 used,    944.7 buff/cache     
+MiB Swap:   1024.0 total,   1024.0 free,      0.0 used.   2882.6 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+      1 root      20   0   24388  15452  11556 S   0.0   0.4   0:03.98 systemd
+      2 root      20   0    3820   2520   2392 S   0.0   0.1   0:00.19 init-sy+
+      3 root      20   0    3680   2220   2120 S   0.0   0.1   0:00.00 init-wa+
+      7 root      20   0    3820   2292   2184 S   0.0   0.1   0:00.01 init
+     62 root      19  -1   42480  18760  17516 S   0.0   0.5   0:00.42 systemd+
+     94 systemd+  20   0   22416  14500  12004 S   0.0   0.4   0:00.24 systemd+
+    103 root      20   0   34912  12192   9216 S   0.0   0.3   0:00.79 systemd+
+    136 root      20   0    2888   1948   1820 S   0.0   0.1   0:00.18 chronyd+
+=== tail ===
+2026-12-11T18:07:26Z OK sleep is running
+2026-12-11T18:07:26Z ERROR postgres is not running
+=== cat ===
+2026-12-11T18:07:26Z OK sleep is running
+2026-12-11T18:07:26Z ERROR postgres is not running
